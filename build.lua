@@ -3,6 +3,7 @@
 module = "ccicons"
 
 checkengines = {"pdftex", "luatex"}
+checkruns = 2
 ctanreadme = "README-CTAN.md"
 
 sourcefiles = {"*.dtx", "*.ins", "*.sfd", "*.enc", "*.map", "*.pfb", "*.afm", "*.tfm", "*.otf"}

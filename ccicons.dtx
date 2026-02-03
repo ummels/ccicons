@@ -52,8 +52,8 @@
 \end{document}
 %</driver>
 %<*package>
-\NeedsTeXFormat{LaTeX2e}[2022-06-01]
-\ProvidesExplPackage {ccicons} {2026-03-26} {1.7.0} {LaTeX support for Creative Commons icons}
+\NeedsTeXFormat{LaTeX2e}[2024-11-01]
+\ProvidesExplPackage {ccicons} {2026-12-10} {1.8.0} {LaTeX support for Creative Commons icons}
 %</package>
 % \fi
 %
@@ -175,13 +175,9 @@
 % Set default values and process options.
 %    \begin{macrocode}
 \SetKeys [ccicons]
-  {
-    scale = 1.0
-  }
+  { scale = 1.0 }
 \DeclareUnknownKeyHandler [ccicons]
-  {
-    \PackageWarning {ccicons} { Unknown~option~#1 }
-  }
+  { \PackageWarning {ccicons} { Unknown~option~#1 } }
 \ProcessKeyOptions
 %    \end{macrocode}
 % We just declare one font family with one shape.
@@ -193,186 +189,133 @@
   }
   {}
 %    \end{macrocode}
-% We provide internal commands to access the characters of the font
-% directly.
+% We provide internal commands to access the characters of the font directly.
 %    \begin{macrocode}
-\cs_new:Nn \@@_font: { \usefont{U}{ccicons}{m}{n} }
-\cs_new:Nn \@@_logo: { \char0 }
-\cs_new:Nn \@@_by: { \char1 }
-\cs_new:Nn \@@_sa: { \char2 }
-\cs_new:Nn \@@_nd: { \char3 }
-\cs_new:Nn \@@_nc: { \char4 }
-\cs_new:Nn \@@_nc_eu: { \char5 }
-\cs_new:Nn \@@_nc_jp: { \char6 }
-\cs_new:Nn \@@_pd: { \char7 }
-\cs_new:Nn \@@_zero: { \char8 }
-\cs_new:Nn \@@_sampling: { \char9 }
-\cs_new:Nn \@@_share: { \char10 }
-\cs_new:Nn \@@_remix: { \char11 }
-\cs_new:Nn \@@_copy: { \char12 }
-\cs_new:Nn \@@_pd_alt: { \char13 }
+\cs_new_protected:Nn \@@_logo: { \char0 }
+\cs_new_protected:Nn \@@_by: { \char1 }
+\cs_new_protected:Nn \@@_sa: { \char2 }
+\cs_new_protected:Nn \@@_nd: { \char3 }
+\cs_new_protected:Nn \@@_nc: { \char4 }
+\cs_new_protected:Nn \@@_nc_eu: { \char5 }
+\cs_new_protected:Nn \@@_nc_jp: { \char6 }
+\cs_new_protected:Nn \@@_pd: { \char7 }
+\cs_new_protected:Nn \@@_zero: { \char8 }
+\cs_new_protected:Nn \@@_sampling: { \char9 }
+\cs_new_protected:Nn \@@_share: { \char10 }
+\cs_new_protected:Nn \@@_remix: { \char11 }
+\cs_new_protected:Nn \@@_copy: { \char12 }
+\cs_new_protected:Nn \@@_pd_alt: { \char13 }
+%    \end{macrocode}
+% The following helper command selects the right font and deals with tagging.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_typeset:nn
+  {
+    \mode_leave_vertical:
+    \tag_if_active:T
+      {
+        \tag_mc_end_push:
+        \tag_struct_begin:n { tag = Span , actualtext = #2 }
+        \tag_mc_begin:n {artifact}
+      }
+    \group_begin:
+    \usefont {U} {ccicons} {m} {n}
+    #1
+    \group_end:
+    \tag_if_active:T
+      {
+        \tag_mc_end:
+        \tag_struct_end:
+        \tag_mc_begin_pop:n {}
+      }
+  }
 %    \end{macrocode}
 % The following commands provide high-level access to to the font. We
-% define a command for each character in the font.
+% define one command for each character in the font.
 %    \begin{macrocode}
-\cs_new:Npn \ccLogo
-  {
-    \group_begin:
-    \@@_font:
-    \@@_logo:
-    \group_end:
-  }
-\cs_new:Npn \ccAttribution
-  {
-    \group_begin:
-    \@@_font:
-    \@@_by:
-    \group_end:
-  }
-\cs_new:Npn \ccShareAlike
-  {
-    \group_begin:
-    \@@_font:
-    \@@_sa:
-    \group_end:
-  }
-\cs_new:Npn \ccNoDerivatives
-  {
-    \group_begin:
-    \@@_font:
-    \@@_nd:
-    \group_end:
-  }
-\cs_new:Npn \ccNonCommercial
-  {
-    \group_begin:
-    \@@_font:
-    \@@_nc:
-    \group_end:
-  }
-\cs_new:Npn \ccNonCommercialEU
-  {
-    \group_begin:
-    \@@_font:
-    \@@_nc_eu:
-    \group_end:
-  }
-\cs_new:Npn \ccNonCommercialJP
-  {
-    \group_begin:
-    \@@_font:
-    \@@_nc_jp:
-    \group_end:
-  }
-\cs_new:Npn \ccPublicDomain
-  {
-    \group_begin:
-    \@@_font:
-    \@@_pd:
-    \group_end:
-  }
-\cs_new:Npn \ccPublicDomainAlt
-  {
-    \group_begin:
-    \@@_font:
-    \@@_pd_alt:
-    \group_end:
-  }
-\cs_new:Npn \ccZero
-  {
-    \group_begin:
-    \@@_font:
-    \@@_zero:
-    \group_end:
-  }
-\cs_new:Npn \ccSampling
-  {
-    \group_begin:
-    \@@_font:
-    \@@_sampling:
-    \group_end:
-  }
-\cs_new:Npn \ccShare
-  {
-    \group_begin:
-    \@@_font:
-    \@@_share:
-    \group_end:
-  }
-\cs_new:Npn \ccRemix
-  {
-    \group_begin:
-    \@@_font:
-    \@@_remix:
-    \group_end:
-  }
-\cs_new:Npn \ccCopy
-  {
-    \group_begin:
-    \@@_font:
-    \@@_copy:
-    \group_end:
-  }
+\NewDocumentCommand \ccLogo {}
+  { \@@_typeset:nn { \@@_logo: } { CC } }
+\NewDocumentCommand \ccAttribution {}
+  { \@@_typeset:nn { \@@_by: } { BY } }
+\NewDocumentCommand \ccShareAlike {}
+  { \@@_typeset:nn { \@@_sa: } { SA } }
+\NewDocumentCommand \ccNoDerivatives {}
+  { \@@_typeset:nn { \@@_nd: } { ND } }
+\NewDocumentCommand \ccNonCommercial {}
+  { \@@_typeset:nn { \@@_nc: } { NC } }
+\NewDocumentCommand \ccNonCommercialEU {}
+  { \@@_typeset:nn { \@@_nc_eu: } { NC } }
+\NewDocumentCommand \ccNonCommercialJP {}
+  { \@@_typeset:nn { \@@_nc_jp: } { NC } }
+\NewDocumentCommand \ccPublicDomain {}
+  { \@@_typeset:nn { \@@_pd: } { PD } }
+\NewDocumentCommand \ccPublicDomainAlt {}
+  { \@@_typeset:nn { \@@_pd_alt: } { PD } }
+\NewDocumentCommand \ccZero {}
+  { \@@_typeset:nn { \@@_zero: } { 0 } }
+\NewDocumentCommand \ccSampling {}
+  { \@@_typeset:nn { \@@_sampling: } { Sampling } }
+\NewDocumentCommand \ccShare {}
+  { \@@_typeset:nn { \@@_share: } { Share } }
+\NewDocumentCommand \ccRemix {}
+  { \@@_typeset:nn { \@@_remix: } { Remix } }
+\NewDocumentCommand \ccCopy {}
+  { \@@_typeset:nn { \@@_copy: } { © } }
 %    \end{macrocode}
-% Finally, for each CC license we define a command that prints the CC logo
+% Finally, for each CC license we define a command that typesets the CC logo
 % together with the icons applicable for that license.
 %    \begin{macrocode}
-\cs_new:Npn \ccby
+\NewDocumentCommand \ccby {}
+  { \@@_typeset:nn { \hbox:n { \@@_logo: \@@_by: } } { CC BY } }
+\NewDocumentCommand \ccbysa {}
+  { \@@_typeset:nn { \hbox:n { \@@_logo: \@@_by: \@@_sa: } } { CC BY-SA } }
+\NewDocumentCommand \ccbynd {}
+  { \@@_typeset:nn { \hbox:n { \@@_logo: \@@_by: \@@_nd: } } { CC BY-ND } }
+\NewDocumentCommand \ccbync {}
+  { \@@_typeset:nn { \hbox:n { \@@_logo: \@@_by: \@@_nc: } } { CC BY-NC } }
+\NewDocumentCommand \ccbynceu {}
+  { \@@_typeset:nn { \hbox:n { \@@_logo: \@@_by: \@@_nc_eu: } } { CC BY-NC } }
+\NewDocumentCommand \ccbyncjp {}
+  { \@@_typeset:nn { \hbox:n { \@@_logo: \@@_by: \@@_nc_jp: } } { CC BY-NC } }
+\NewDocumentCommand \ccbyncsa {}
   {
-    \mbox { \ccLogo \ccAttribution }
+    \@@_typeset:nn
+      { \hbox:n { \@@_logo: \@@_by: \@@_nc: \@@_sa: } }
+      { CC BY-NC-SA } 
   }
-\cs_new:Npn \ccbysa
+\NewDocumentCommand \ccbyncsaeu {}
   {
-    \mbox { \ccLogo \ccAttribution \ccShareAlike }
+    \@@_typeset:nn
+      { \hbox:n { \@@_logo: \@@_by: \@@_nc_eu: \@@_sa: } }
+      { CC BY-NC-SA } 
   }
-\cs_new:Npn \ccbynd
+\NewDocumentCommand \ccbyncsajp {}
   {
-    \mbox { \ccLogo \ccAttribution \ccNoDerivatives }
+    \@@_typeset:nn
+      { \hbox:n { \@@_logo: \@@_by: \@@_nc_jp: \@@_sa: } }
+      { CC BY-NC-SA } 
   }
-\cs_new:Npn \ccbync
+\NewDocumentCommand \ccbyncnd {}
   {
-    \mbox { \ccLogo \ccAttribution \ccNonCommercial }
+    \@@_typeset:nn
+      { \hbox:n { \@@_logo: \@@_by: \@@_nc: \@@_nd: } }
+      { CC BY-NC-ND } 
   }
-\cs_new:Npn \ccbynceu
+\NewDocumentCommand \ccbyncndeu {}
   {
-    \mbox { \ccLogo \ccAttribution \ccNonCommercialEU }
+    \@@_typeset:nn
+      { \hbox:n { \@@_logo: \@@_by: \@@_nc_eu: \@@_nd: } }
+      { CC BY-NC-ND } 
   }
-\cs_new:Npn \ccbyncjp
+\NewDocumentCommand \ccbyncndjp {}
   {
-    \mbox { \ccLogo \ccAttribution \ccNonCommercialJP }
+    \@@_typeset:nn
+      { \hbox:n { \@@_logo: \@@_by: \@@_nc_jp: \@@_nd: } }
+      { CC BY-NC-ND } 
   }
-\cs_new:Npn \ccbyncsa
-  {
-    \mbox { \ccLogo \ccAttribution \ccNonCommercial \ccShareAlike }
-  }
-\cs_new:Npn \ccbyncsaeu
-  {
-    \mbox { \ccLogo \ccAttribution \ccNonCommercialEU \ccShareAlike }
-  }
-\cs_new:Npn \ccbyncsajp
-  {
-    \mbox { \ccLogo \ccAttribution \ccNonCommercialJP \ccShareAlike }
-  }
-\cs_new:Npn \ccbyncnd
-  {
-    \mbox { \ccLogo \ccAttribution \ccNonCommercial \ccNoDerivatives }
-  }
-\cs_new:Npn \ccbyncndeu
-  {
-    \mbox { \ccLogo \ccAttribution \ccNonCommercialEU \ccNoDerivatives }
-  }
-\cs_new:Npn \ccbyncndjp
-  {
-    \mbox { \ccLogo \ccAttribution \ccNonCommercialJP \ccNoDerivatives }
-  }
-\cs_new:Npn \cczero
-  {
-    \mbox { \ccLogo \ccZero }
-  }
-\cs_new:Npn \ccpd
-  {
-    \mbox { \ccLogo \ccPublicDomain }
-  }
+\NewDocumentCommand \cczero {}
+  { \@@_typeset:nn { \hbox:n { \@@_logo: \@@_zero: } } { CC0 } }
+\NewDocumentCommand \ccpd {}
+  { \@@_typeset:nn { \hbox:n { \@@_logo: \@@_pd: } } { CC PDM } }
 %    \end{macrocode}
 %
 % \iffalse
@@ -391,5 +334,6 @@
 % OpenType font. \\
 % Version 1.6 (2017/10/30): Incorporated new public domain icon \\
 % Version 1.7.0 (2026/03/30): Reimplementation in \LaTeX3
+% Version 1.8.0 (2026/12/10): Add tagging support
 %
 % \Finale

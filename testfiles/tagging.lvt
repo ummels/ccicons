@@ -1,0 +1,42 @@
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+
+\input{regression-test}
+
+\documentclass{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{ccicons}
+
+\begin{document}
+
+\START
+
+\ccLogo
+\ccAttribution \ccShareAlike \ccNoDerivatives
+\ccNonCommercial \ccNonCommercialEU \ccNonCommercialJP
+\ccPublicDomain \ccPublicDomainAlt \ccZero
+\ccSampling \ccShare \ccRemix \ccCopy
+
+\ccby
+
+\ccbysa
+
+\ccbynd
+
+\ccbync \ccbynceu \ccbyncjp
+
+\ccbyncsa \ccbyncsaeu \ccbyncsajp
+
+\ccbyncnd \ccbyncndeu \ccbyncndjp
+
+\cczero \ccpd
+
+\SHOWPDFTAGS
+\end{document}
